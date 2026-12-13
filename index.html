@@ -3,8 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="공주대학교 환경교육과 권민재의 개인 홈페이지입니다.">
+  <meta name="description" content="공주대학교 환경교육과 권민재의 개인 홈페이지입니다. 직접 만든 수업·학급 운영용 앱 프로젝트를 모아 두었습니다.">
   <title>권민재 | 개인 홈페이지</title>
+
+  <!-- 카카오톡·SNS 공유 미리보기 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="권민재 | 개인 홈페이지">
+  <meta property="og:description" content="공주대학교 환경교육과 예비 교사 권민재가 직접 만든 수업·학급 운영 앱 30개를 소개합니다.">
+  <!-- 대표 이미지가 생기면 아래 주석을 풀고 이미지 주소를 넣으세요 (권장 크기 1200x630) -->
+  <!-- <meta property="og:image" content="https://주소/og-image.png"> -->
+
+  <!-- 선 아이콘 (Tabler Icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+
   <style>
     :root {
       --green-950: #12372e;
@@ -19,6 +31,12 @@
       --white: #ffffff;
       --shadow: 0 18px 50px rgba(24, 63, 48, .08);
       --radius: 22px;
+
+      /* 프로젝트 그룹 색상 */
+      --study-bg: #e1f5ee;   --study-fg: #085041;
+      --class-bg: #eeedfe;   --class-fg: #3c3489;
+      --teacher-bg: #faece7; --teacher-fg: #712b13;
+      --life-bg: #faeeda;    --life-fg: #633806;
     }
 
     * { box-sizing: border-box; }
@@ -33,10 +51,10 @@
       word-break: keep-all;
     }
     a { color: inherit; }
-    a:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
       outline: 3px solid #8bbd9d;
-      outline-offset: 4px;
-      border-radius: 5px;
+      outline-offset: 3px;
+      border-radius: 6px;
     }
     .page-shell { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
 
@@ -73,12 +91,7 @@
       letter-spacing: .13em;
       text-transform: uppercase;
     }
-    .eyebrow::before {
-      content: "";
-      width: 24px;
-      height: 2px;
-      background: #b4d7b8;
-    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: #b4d7b8; }
     #site-header h1 {
       margin: 0;
       font-size: clamp(2.7rem, 7vw, 5.1rem);
@@ -104,10 +117,7 @@
       text-decoration: none;
       transition: background .2s ease, border-color .2s ease;
     }
-    a.hero-tag:hover {
-      background: rgba(255,255,255,.18);
-      border-color: rgba(255,255,255,.4);
-    }
+    a.hero-tag:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.4); }
 
     /* SECTION 02: 본문 이동 메뉴 */
     #site-navigation {
@@ -152,10 +162,7 @@
       text-decoration: none;
       transition: background .2s ease, color .2s ease;
     }
-    #site-navigation a:not(.nav-brand):hover {
-      background: var(--green-100);
-      color: var(--green-800);
-    }
+    #site-navigation a:not(.nav-brand):hover { background: var(--green-100); color: var(--green-800); }
 
     /* SECTION 03: 주요 본문 */
     main { padding: 54px 0 76px; }
@@ -167,12 +174,7 @@
       background: var(--white);
       box-shadow: 0 8px 28px rgba(24, 63, 48, .035);
     }
-    .section-heading {
-      display: flex;
-      align-items: flex-start;
-      gap: 15px;
-      margin-bottom: 25px;
-    }
+    .section-heading { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 25px; }
     .section-number {
       display: inline-grid;
       flex: 0 0 42px;
@@ -198,30 +200,22 @@
     .about-copy strong { color: var(--green-800); }
 
     /* 관심사 */
-    .interest-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .interest-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .interest-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       min-height: 110px;
-      padding: 22px;
+      padding: 20px;
       border: 1px solid var(--line);
       border-radius: 18px;
       background: var(--green-50);
       text-decoration: none;
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
-    .interest-item:hover {
-      transform: translateY(-3px);
-      border-color: #b7d2bd;
-      box-shadow: var(--shadow);
-    }
-    .interest-content {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
+    .interest-item:hover { transform: translateY(-3px); border-color: #b7d2bd; box-shadow: var(--shadow); }
+    .interest-content { display: flex; align-items: center; gap: 14px; }
     .interest-icon {
       display: grid;
       flex: 0 0 52px;
@@ -230,7 +224,8 @@
       place-items: center;
       border-radius: 16px;
       background: var(--white);
-      font-size: 1.55rem;
+      color: var(--green-800);
+      font-size: 1.6rem;
       box-shadow: 0 4px 14px rgba(24, 63, 48, .06);
     }
     .interest-item h3 { margin: 0; color: var(--green-950); font-size: 1.08rem; }
@@ -239,85 +234,109 @@
       color: var(--green-800);
       font-size: 1.2rem;
       font-weight: bold;
-      opacity: 0.6;
+      opacity: .6;
       transition: transform .2s ease, opacity .2s ease;
     }
-    .interest-item:hover .interest-arrow {
-      transform: translate(2px, -2px);
-      opacity: 1;
-    }
+    .interest-item:hover .interest-arrow { transform: translate(2px, -2px); opacity: 1; }
 
     /* 주요 활동 */
     .activity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .activity-card {
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: #fff;
-    }
-    .activity-card h3 {
-      margin: 0 0 15px;
-      color: var(--green-800);
-      font-size: 1rem;
-    }
+    .activity-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .activity-card h3 { margin: 0 0 15px; color: var(--green-800); font-size: 1rem; }
     .activity-card ul { margin: 0; padding-left: 1.15rem; }
     .activity-card li { margin: 8px 0; padding-left: 2px; font-size: .95rem; }
     .activity-card li::marker { color: #79a88a; }
 
-    /* 개별 프로젝트 */
-    .project-list { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-      gap: 16px; 
+    /* 프로젝트: 검색 + 필터 */
+    .project-toolbar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+    .search-box { position: relative; }
+    .search-box i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1.15rem;
+      pointer-events: none;
     }
+    .search-box input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px 0 44px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--green-50);
+      color: var(--ink);
+      font: inherit;
+      font-size: .95rem;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .search-box input:focus { outline: none; border-color: #8bbd9d; background: #fff; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #53645b;
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .filter-btn:hover { border-color: #b7d2bd; }
+    .filter-btn .count { font-size: .78rem; opacity: .7; }
+    .filter-btn[aria-pressed="true"] { background: var(--green-800); border-color: var(--green-800); color: #fff; }
+    .filter-btn[data-filter="study"] i { color: #1d9e75; }
+    .filter-btn[data-filter="class"] i { color: #7f77dd; }
+    .filter-btn[data-filter="teacher"] i { color: #d85a30; }
+    .filter-btn[data-filter="life"] i { color: #ba7517; }
+    .filter-btn[aria-pressed="true"] i { color: inherit; }
+    .result-info { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    /* 프로젝트 카드 */
+    .project-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
     .project-item {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      min-height: 200px;
+      min-height: 230px;
       padding: 22px;
       border: 1px solid var(--line);
       border-radius: 18px;
       background: linear-gradient(145deg, #f7faf6, #fff);
       transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
-    .project-item:hover {
-      transform: translateY(-3px);
-      border-color: #b7d2bd;
-      box-shadow: var(--shadow);
+    .project-item[hidden] { display: none !important; }
+    .project-item:hover { transform: translateY(-3px); border-color: #b7d2bd; box-shadow: var(--shadow); }
+    .project-top { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; margin-bottom: 14px; }
+    .project-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 14px;
+      font-size: 1.55rem;
     }
-    
-    /* 태그 스타일 */
-    .project-tags {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 15px;
-      flex-wrap: wrap;
-    }
-    .project-label, .project-category {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: .76rem;
-      font-weight: 750;
-    }
-    .project-label {
-      background: var(--green-100);
-      color: var(--green-800);
-    }
-    
-    /* 카테고리 태그 색상 지정 (소프트 파스텔 포인트) */
-    .project-category.internet {
-      background: #fdf5e6; 
-      color: #8b6b22;      
-    }
-    .project-category.etc {
-      background: #edf1f6; 
-      color: #4a637c;      
-    }
-    
-    .project-item h3 { margin: 0 0 9px; color: var(--green-950); font-size: 1.15rem; }
-    .project-item p { margin: 0 0 22px; color: var(--muted); font-size: .93rem; }
+    .project-group { padding: 4px 11px; border-radius: 999px; font-size: .76rem; font-weight: 750; }
+
+    .project-item[data-group="study"]   :is(.project-icon, .project-group) { background: var(--study-bg);   color: var(--study-fg); }
+    .project-item[data-group="class"]   :is(.project-icon, .project-group) { background: var(--class-bg);   color: var(--class-fg); }
+    .project-item[data-group="teacher"] :is(.project-icon, .project-group) { background: var(--teacher-bg); color: var(--teacher-fg); }
+    .project-item[data-group="life"]    :is(.project-icon, .project-group) { background: var(--life-bg);    color: var(--life-fg); }
+
+    .project-item h3 { margin: 0 0 8px; color: var(--green-950); font-size: 1.12rem; }
+    .project-item p { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 8px; font-size: .74rem; font-weight: 700; }
+    .tag.subject { background: #f0f3ef; color: #4e5f56; }
+    .tag.final   { background: #fbeaf0; color: #72243e; }
+    .tag.internet { background: #fdf5e6; color: #8b6b22; }
+    .tag.etc     { background: #edf1f6; color: #4a637c; }
     .project-link {
       display: inline-flex;
       align-items: center;
@@ -331,10 +350,63 @@
     .project-link::after { content: "↗"; font-size: 1.1rem; transition: transform .2s ease; }
     .project-link:hover::after { transform: translate(3px, -2px); }
 
-    /* SECTION 04: 연락처 및 제작 정보 */
-    #site-footer {
-      padding: 0 0 28px;
+    .empty-result {
+      padding: 40px 20px;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      text-align: center;
     }
+    .empty-result i { display: block; margin-bottom: 6px; font-size: 1.8rem; color: #9bb3a4; }
+
+    /* 방명록 */
+    .guestbook-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+    .guestbook-form { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--green-50); }
+    .guestbook-form label { display: block; margin-bottom: 5px; color: var(--green-950); font-size: .88rem; font-weight: 700; }
+    .guestbook-form input, .guestbook-form textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: .95rem;
+    }
+    .guestbook-form textarea { min-height: 110px; resize: vertical; }
+    .guestbook-form input:focus, .guestbook-form textarea:focus { outline: none; border-color: #8bbd9d; }
+    .char-count { display: block; margin-top: 3px; color: var(--muted); font-size: .78rem; text-align: right; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .gb-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--green-800);
+      color: #fff;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+    .gb-submit:hover { background: var(--green-950); }
+    .gb-submit:disabled { opacity: .6; cursor: wait; }
+    .gb-message { min-height: 1.4em; margin: 0; font-size: .85rem; }
+    .gb-message.error { color: #a32d2d; }
+    .gb-message.ok { color: var(--green-700); }
+    .guestbook-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; max-height: 460px; overflow-y: auto; }
+    .gb-entry { padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .gb-entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+    .gb-name { color: var(--green-950); font-size: .93rem; font-weight: 750; }
+    .gb-date { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+    .gb-text { margin: 0; font-size: .93rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .gb-status { margin: 0 0 10px; color: var(--muted); font-size: .85rem; }
+
+    /* SECTION 04: 연락처 및 제작 정보 */
+    #site-footer { padding: 0 0 28px; }
     .footer-card {
       display: flex;
       align-items: center;
@@ -350,6 +422,35 @@
     #contact a { color: #fff; text-decoration-thickness: 1px; text-underline-offset: 4px; }
     .copyright { margin: 0; color: #bfd4c5; font-size: .82rem; text-align: right; }
 
+    /* 맨 위로 가기 버튼 */
+    #to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green-800);
+      color: #fff;
+      font-size: 1.35rem;
+      box-shadow: 0 8px 22px rgba(18, 55, 46, .25);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s, background .2s ease;
+    }
+    #to-top.show { opacity: 1; visibility: visible; transform: none; }
+    #to-top:hover { background: var(--green-950); }
+
+    @media (max-width: 860px) {
+      .interest-list { grid-template-columns: 1fr; }
+      .guestbook-layout { grid-template-columns: 1fr; }
+    }
     @media (max-width: 760px) {
       .page-shell { width: min(100% - 32px, 620px); }
       #site-header { padding: 62px 0 58px; }
@@ -372,11 +473,13 @@
       .section-card { padding: 22px 18px; border-radius: 18px; }
       .section-heading { gap: 11px; margin-bottom: 20px; }
       .section-number { flex-basis: 36px; width: 36px; height: 36px; border-radius: 12px; }
-      .interest-list { grid-template-columns: 1fr; }
       .project-list { grid-template-columns: 1fr; }
       .interest-item { min-height: 94px; padding: 17px; }
-      .project-item { min-height: 200px; padding: 20px; }
+      .project-item { min-height: 0; padding: 20px; }
+      .filter-btn { padding: 7px 11px; font-size: .84rem; }
+      .guestbook-form { padding: 18px; }
       .footer-card { padding: 24px 20px; border-radius: 18px; }
+      #to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -398,7 +501,7 @@
         <span class="hero-tag">환경교육</span>
         <span class="hero-tag">배움과 성장</span>
         <span class="hero-tag">예비 교사</span>
-        <a href="https://blog.naver.com/25edu1219/224436273194" class="hero-tag" target="_blank">개인 블로그 ↗</a>
+        <a href="https://blog.naver.com/25edu1219/224436273194" class="hero-tag" target="_blank" rel="noopener">개인 블로그 ↗</a>
       </div>
     </div>
   </header>
@@ -412,6 +515,7 @@
         <li><a href="#interests">관심사</a></li>
         <li><a href="#activities">주요 활동</a></li>
         <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#guestbook">방명록</a></li>
         <li><a href="#contact">연락처</a></li>
       </ul>
     </div>
@@ -445,9 +549,9 @@
         </div>
       </div>
       <div class="interest-list">
-        <a class="interest-item" href="https://youtu.be/5ch94AaPZRQ?si=TeA80pwuxG3yWNGN" target="_blank">
+        <a class="interest-item" href="https://youtu.be/5ch94AaPZRQ?si=TeA80pwuxG3yWNGN" target="_blank" rel="noopener">
           <div class="interest-content">
-            <span class="interest-icon" aria-hidden="true">♫</span>
+            <span class="interest-icon" aria-hidden="true"><i class="ti ti-music"></i></span>
             <div>
               <h3>태연</h3>
               <p>좋아하는 아티스트</p>
@@ -455,12 +559,23 @@
           </div>
           <span class="interest-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="interest-item" href="https://blog.naver.com/25edu1219/224436273194" target="_blank">
+        <a class="interest-item" href="https://blog.naver.com/25edu1219/224436273194" target="_blank" rel="noopener">
           <div class="interest-content">
-            <span class="interest-icon" aria-hidden="true">📚</span>
+            <span class="interest-icon" aria-hidden="true"><i class="ti ti-books"></i></span>
             <div>
               <h3>도서관</h3>
               <p>책과 지식을 만나는 공간</p>
+            </div>
+          </div>
+          <span class="interest-arrow" aria-hidden="true">↗</span>
+        </a>
+        <!-- ▼ Burning M.I.C 유튜브 채널 주소를 href="#" 자리에 넣어 주세요 -->
+        <a class="interest-item" href="#" target="_blank" rel="noopener">
+          <div class="interest-content">
+            <span class="interest-icon" aria-hidden="true"><i class="ti ti-microphone-2"></i></span>
+            <div>
+              <h3>힙합</h3>
+              <p>Burning M.I.C 유튜브 채널</p>
             </div>
           </div>
           <span class="interest-arrow" aria-hidden="true">↗</span>
@@ -489,7 +604,7 @@
           <ul>
             <li>늘푸른 동아리 부회장</li>
             <li>DIM 동아리 회원</li>
-            <li>Burning MIC 회원</li>
+            <li>Burning M.I.C 회원</li>
           </ul>
         </article>
         <article class="activity-card" id="other-activities">
@@ -501,7 +616,10 @@
       </div>
     </section>
 
-    <!-- SECTION 03-4: 개별 프로젝트 -->
+    <!-- SECTION 03-4: 개별 프로젝트
+         새 프로젝트 추가 방법: article 하나를 복사해서
+         data-group(study / class / teacher / life), 아이콘(ti-...), 그룹 이름, 제목, 설명, 태그, 링크만 바꾸면 됩니다.
+         아이콘 찾기: https://tabler.io/icons -->
     <section id="projects" class="content-section section-card">
       <div class="section-heading">
         <span class="section-number" aria-hidden="true">04</span>
@@ -510,297 +628,399 @@
           <p class="section-subtitle">직접 만든 프로젝트를 확인할 수 있습니다.</p>
         </div>
       </div>
-      <div class="project-list">
-        
-        <article class="project-item" id="project-todo">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
-          </div>
-          <h3>오늘의 할 일 관리</h3>
-          <p>하루의 할 일을 정리하고 관리할 수 있도록 만든 웹 앱 프로젝트입니다.</p>
-          <a class="project-link" href="todo-app.html" target="_blank">프로젝트 결과물 보기</a>
-        </article>
-        
-        <article class="project-item" id="project-dojang">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
-          </div>
-          <h3>디지털 이름 도장 생성 앱</h3>
-          <p>행정 서류 및 공문서 작성을 자주 처리하는 교사를 위한 도장 만들기</p>
-          <a class="project-link" href="digital_dojang_generator" target="_blank">프로젝트 결과물 보기</a>
-        </article>
-        
-        <article class="project-item" id="project-emotion_quotes">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
-          </div>
-          <h3>마음 챙김 명언 앱</h3>
-          <p>기분에 따라 맞춤형 명언을 제공하는 앱 프로젝트</p>
-          <a class="project-link" href="emotion_quotes_app" target="_blank">프로젝트 결과물 보기</a>
-        </article>
-        
-        <article class="project-item" id="project-kdc_card">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
-          </div>
-          <h3>KDC 분류법 짝 맞추기</h3>
-          <p>짝 맞추기를 통해 KDC를 학습할 수 있는 앱 프로젝트</p>
-          <a class="project-link" href="KDC_card_match" target="_blank">프로젝트 결과물 보기</a>
-        </article>
-        
-        <article class="project-item" id="project-interactive_quiz">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+
+      <div class="project-toolbar">
+        <div class="search-box">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          <input type="search" id="project-search" placeholder="프로젝트 검색 (예: 시계, 학급, 수학)" aria-label="프로젝트 검색">
+        </div>
+        <div class="filter-group" role="group" aria-label="프로젝트 분류">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">전체 <span class="count"></span></button>
+          <button type="button" class="filter-btn" data-filter="study" aria-pressed="false"><i class="ti ti-book-2" aria-hidden="true"></i>수업·학습 <span class="count"></span></button>
+          <button type="button" class="filter-btn" data-filter="class" aria-pressed="false"><i class="ti ti-school" aria-hidden="true"></i>학급 운영 <span class="count"></span></button>
+          <button type="button" class="filter-btn" data-filter="teacher" aria-pressed="false"><i class="ti ti-briefcase" aria-hidden="true"></i>교사 업무 <span class="count"></span></button>
+          <button type="button" class="filter-btn" data-filter="life" aria-pressed="false"><i class="ti ti-leaf" aria-hidden="true"></i>생활·자기관리 <span class="count"></span></button>
+        </div>
+        <p class="result-info" id="result-info" aria-live="polite"></p>
+      </div>
+
+      <div class="project-list" id="project-list">
+
+        <!-- ===== 수업·학습 ===== -->
+        <article class="project-item" data-group="study" id="project-interactive_quiz">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-bulb"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
           <h3>스마트 쏙쏙 퀴즈 스튜디오</h3>
           <p>기초 개념학습을 도와주는 4지선다형 학습 퀴즈 앱</p>
-          <a class="project-link" href="interactive_quiz_app" target="_blank">프로젝트 결과물 보기</a>
+          <div class="project-tags"><span class="tag subject">공통</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="interactive_quiz_app" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-flip_shapes">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-flip_shapes">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-triangle-square-circle"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
           <h3>도형 돌리고 뒤집기</h3>
           <p>평면 도형의 회전, 좌우/상하뒤집기를 시각적으로 확인하고 맞춰보는 교구 앱</p>
-          <a class="project-link" href="Rotate_Flip_Shapes" target="_blank">프로젝트 결과물 보기</a>
+          <div class="project-tags"><span class="tag subject">수학</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="Rotate_Flip_Shapes" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-history_timeline">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-history_timeline">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-timeline"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
           <h3>인터랙티브 연표 만들기</h3>
           <p>시각적으로 깔끔하고 상세 설명도 확인 가능한 인터랙티브 연표 제작</p>
-          <a class="project-link" href="HISTORY_TIMELINE" target="_blank">프로젝트 결과물 보기</a>
+          <div class="project-tags"><span class="tag subject">사회</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="HISTORY_TIMELINE" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-radar_chart">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-dice_simulator">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-dice-5"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
-          <h3>디지털 리터러시 자기 평가 레이더 차트 만들기</h3>
-          <p>역량 지표 데이터를 다각형 차트로 시각화 하고 사전/사후결과를 비교 하는 앱</p>
-          <a class="project-link" href="rader_chart" target="_blank">프로젝트 결과물 보기</a>
+          <h3>3D 주사위 시뮬레이터</h3>
+          <p>3D 주사위 시뮬레이터와 결과 집계 차트 만드는 앱</p>
+          <div class="project-tags"><span class="tag subject">수학</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="dice_simulator" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-dice_simulator">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
-          </div>
-          <h3>3D 주사위 시뮬레이터 </h3>
-          <p> 3D 주사위 시뮬레이터와 결과 집계 차트 만드는 앱</p>
-          <a class="project-link" href="dice_simulator" target="_blank">프로젝트 결과물 보기</a>
-        </article>
-
-        <article class="project-item" id="project-proverb_quiz">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-proverb_quiz">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-message-circle"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
           <h3>초등학생용 속담 학습 게임</h3>
           <p>퀴즈형 반복 학습 초등학생용 속담 이어서 말하기 게임</p>
-          <a class="project-link" href="proverb_quiz" target="_blank">프로젝트 결과물 보기</a>
+          <div class="project-tags"><span class="tag subject">국어</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="proverb_quiz" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-mathematical_operations">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-mathematical_operations">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-math-symbols"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
           <h3>수학 대모험</h3>
-          <p>사칙연산을 학습하기 위해 도와주는 게임 </p>
-          <a class="project-link" href="mathematical_operations" target="_blank">프로젝트 결과물 보기</a>
+          <p>사칙연산을 학습하기 위해 도와주는 게임</p>
+          <div class="project-tags"><span class="tag subject">수학</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="mathematical_operations" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-clock_practice">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-clock_practice">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-clock"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
           <h3>초등학교 저학년 시계 읽기 연습</h3>
           <p>초등학교 저학년 학생이 시계읽기를 도와주는 앱</p>
-          <a class="project-link" href="clock-practice" target="_blank">프로젝트 결과물 보기</a>
+          <div class="project-tags"><span class="tag subject">수학</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="clock-practice" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-catch_mind">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-smart_market_mission">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-shopping-cart"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
-          <h3> 캐치 마인드 </h3>
-          <p> 단어를 주고 해당 단어를 맞게 그리는지 판단하는 그림퀴즈 앱</p>
-          <a class="project-link" href="https://claude.ai/artifact/RtTkBMdmjU9pMShqP52iQX" target="_blank">프로젝트 결과물 보기</a>
-        </article>
-        
-        <article class="project-item" id="project-picture_kcal">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
-          </div>
-          <h3> 사진 한 장 칼로리 </h3>
-          <p> 음식 사진을 업로드하여 칼로리를 분석하는 앱</p>
-          <a class="project-link" href="https://claude.ai/artifact/7KRiyJLhVaDzHGGGHEf82g" target="_blank">프로젝트 결과물 보기</a>
+          <h3>스마트 장보기 미션</h3>
+          <p>초등학생 대상 실생활 밀착형 경제 · 합리적 소비 교육용 앱</p>
+          <div class="project-tags"><span class="tag subject">사회</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="smart_market_mission" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-healthy">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-kdc_card">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-cards"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
-          <h3> 운동기록관리 </h3>
-          <p> 운동 기록을 관리하는 앱</p>
-          <a class="project-link" href="https://mj13489-pixel.github.io/vibe/workout-pwa/" target="_blank">프로젝트 결과물 보기</a>
+          <h3>KDC 분류법 짝 맞추기</h3>
+          <p>짝 맞추기를 통해 KDC를 학습할 수 있는 앱 프로젝트</p>
+          <div class="project-tags"><span class="tag subject">도서관</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="KDC_card_match" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-receipt">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-kdc_detective">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-zoom-question"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
-          <h3> 스마트 영수증 도우미 </h3>
-          <p> 영수증을 업로드하여 가계부를 관리하는 앱</p>
-          <a class="project-link" href="https://script.google.com/macros/s/AKfycbzX1DHXqwipehzSAwS8uTXUZDk3Q2RDzyQ5ecQi20PEHjaxn-uADIYeZEaEowMLYWPu9A/exec" target="_blank">프로젝트 결과물 보기</a>
+          <h3>KDC 북 디텍티브</h3>
+          <p>한국십진분류를 게임을 통해 학습하는 앱 프로젝트</p>
+          <div class="project-tags"><span class="tag subject">도서관</span><span class="tag etc">기타</span></div>
+          <a class="project-link" href="kdc_detective" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-birthday">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-env_pet">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-recycle"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
-          <h3> 우리반 생일 달력 </h3>
-          <p> 여러명의 생일을 리스트로 관리하는 앱</p>
-          <a class="project-link" href="https://script.google.com/macros/s/AKfycbywireS01SZ40QhA7aXUX-AwV8mQfIrXbybVjVTrWqpoleelLfyrk_4U7HYhhgGyfBJ/exec" target="_blank">프로젝트 결과물 보기</a>
+          <h3>페트병 구출 미션 챌린지</h3>
+          <p>환경 교과 연계 페트병 분리수거 체험 시뮬레이션</p>
+          <div class="project-tags"><span class="tag subject">환경</span><span class="tag etc">기타</span></div>
+          <a class="project-link" href="env_pet" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-think_post">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-reading">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-book"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
-          <h3> 고민 우체통 </h3>
-          <p> 고민이 있는 학생들의 고민을 전달 받는 앱</p>
-          <a class="project-link" href="https://script.google.com/macros/s/AKfycbzmtHm3cx9jq52ZI76HJiDkObTX8PP88q5ruCxCz2WHE2iqTWzZ2tbtA4pEfIQ_S2eI/exec" target="_blank">프로젝트 결과물 보기</a>
+          <h3>수준별 독해 도우미</h3>
+          <p>학생 수준별 맞춤형 독해 지원 웹 앱</p>
+          <div class="project-tags"><span class="tag subject">국어</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="reading_service.html" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-class_art'">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="study" id="project-catch_mind">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-brush"></i></span>
+            <span class="project-group">수업·학습</span>
           </div>
-          <h3> 우리 반 가상 미술관 </h3>
-          <p> 반 친구들의 작품을 확인할 수 있는 앱 </p>
-          <a class="project-link" href="https://script.google.com/macros/s/AKfycbwp5QuDRaopEHjwXQ9L4HVHxd2Iu49XuSMi7e1QckOzjX_0BfiAGZwuZhhhaNHmSnpm/exec" target="_blank">프로젝트 결과물 보기</a>
+          <h3>캐치 마인드</h3>
+          <p>단어를 주고 해당 단어를 맞게 그리는지 판단하는 그림퀴즈 앱</p>
+          <div class="project-tags"><span class="tag subject">놀이</span><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://claude.ai/artifact/RtTkBMdmjU9pMShqP52iQX" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-      <article class="project-item" id="project-smart_market_mission'">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <!-- ===== 학급 운영 ===== -->
+        <article class="project-item" data-group="class" id="project-birthday">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-cake"></i></span>
+            <span class="project-group">학급 운영</span>
           </div>
-          <h3> 스마트 장보기 미션 </h3>
-          <p> 초등학생 대상 실생활 밀착형 경제 · 합리적 소비 교육용 앱 </p>
-          <a class="project-link" href="smart_market_mission" target="_blank">프로젝트 결과물 보기</a>
+          <h3>우리반 생일 달력</h3>
+          <p>여러명의 생일을 리스트로 관리하는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://script.google.com/macros/s/AKfycbywireS01SZ40QhA7aXUX-AwV8mQfIrXbybVjVTrWqpoleelLfyrk_4U7HYhhgGyfBJ/exec" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-      <article class="project-item" id="project-shirt_size">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="class" id="project-think_post">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-mailbox"></i></span>
+            <span class="project-group">학급 운영</span>
           </div>
-          <h3> 반티 사이즈 조사 </h3>
-          <p> 반 학생들의 옷 사이즈를 조사하는 앱 </p>
-          <a class="project-link" href="https://script.google.com/macros/s/AKfycbyZNnjcz1O9HsOqqy8Zarwd5w94tAjTLP6RQl4vIKRw5B_RPb75IR6Ewt_RJZYxWZ-Y/exec" target="_blank">프로젝트 결과물 보기</a>
+          <h3>고민 우체통</h3>
+          <p>고민이 있는 학생들의 고민을 전달 받는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://script.google.com/macros/s/AKfycbzmtHm3cx9jq52ZI76HJiDkObTX8PP88q5ruCxCz2WHE2iqTWzZ2tbtA4pEfIQ_S2eI/exec" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-      <article class="project-item" id="project-class_mbti">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="class" id="project-class_art">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-photo"></i></span>
+            <span class="project-group">학급 운영</span>
           </div>
-          <h3> 나의 활동 성향 알아보기 </h3>
-          <p> 초등학생의 활동 성향을 측정 후 시각화 리포트 등을 지원하는 앱 </p>
-          <a class="project-link" href="https://script.google.com/macros/s/AKfycbw91OXbHqflNWGI1xoH_QznHGUV2K5cLbMBNxpO9fL_Q9yvf7OVyqjq5As8oJoK0tMqEg/exec" target="_blank">프로젝트 결과물 보기</a>
+          <h3>우리 반 가상 미술관</h3>
+          <p>반 친구들의 작품을 확인할 수 있는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://script.google.com/macros/s/AKfycbwp5QuDRaopEHjwXQ9L4HVHxd2Iu49XuSMi7e1QckOzjX_0BfiAGZwuZhhhaNHmSnpm/exec" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-      <article class="project-item" id="project-classposting">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="class" id="project-shirt_size">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-shirt"></i></span>
+            <span class="project-group">학급 운영</span>
           </div>
-          <h3> 우리 반 게시판 </h3>
-          <p> 우리반의 알림장, 일정을 확인할 수 있는 앱 </p>
-          <a class="project-link" href="https://script.google.com/macros/s/AKfycbyWH4junbGFXwdDZ6Be2560Zb8V4-QgsPFXOUg63OWTBHG324Bazz6llLblvbzsovTD/exec" target="_blank">프로젝트 결과물 보기</a>
+          <h3>반티 사이즈 조사</h3>
+          <p>반 학생들의 옷 사이즈를 조사하는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://script.google.com/macros/s/AKfycbyZNnjcz1O9HsOqqy8Zarwd5w94tAjTLP6RQl4vIKRw5B_RPb75IR6Ewt_RJZYxWZ-Y/exec" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-      <article class="project-item" id="project-class_plusminus_market'">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="class" id="project-class_mbti">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-compass"></i></span>
+            <span class="project-group">학급 운영</span>
           </div>
-          <h3> 학급 보상 상점 </h3>
-          <p> 학급 활동을 진행하며 상벌점을 부여하고 이에 따라 구매하는 앱 </p>
-          <a class="project-link" href="https://mj13489-pixel.github.io/knuedu25/" target="_blank">프로젝트 결과물 보기</a>
+          <h3>나의 활동 성향 알아보기</h3>
+          <p>초등학생의 활동 성향을 측정 후 시각화 리포트 등을 지원하는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://script.google.com/macros/s/AKfycbw91OXbHqflNWGI1xoH_QznHGUV2K5cLbMBNxpO9fL_Q9yvf7OVyqjq5As8oJoK0tMqEg/exec" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-reading'">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category internet">인터넷자원론</span>
+        <article class="project-item" data-group="class" id="project-classposting">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-pin"></i></span>
+            <span class="project-group">학급 운영</span>
           </div>
-          <h3> 수준별 독해 도우미 </h3>
-          <p> 학생 수준별 맞춤형 독해 지원 웹 앱 </p>
-          <a class="project-link" href="reading_service.html" target="_blank">프로젝트 결과물 보기</a>
-        </article>
-        
-        <article class="project-item" id="project-graduate_management">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category etc">기타</span>
-          </div>
-          <h3> 졸업 이수 관리 시스템</h3>
-          <p> 졸업을 위해 들어야하는 과목을 관리하는 앱</p>
-          <a class="project-link" href="graduate_management" target="_blank">프로젝트 결과물 보기</a>
+          <h3>우리 반 게시판</h3>
+          <p>우리반의 알림장, 일정을 확인할 수 있는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://script.google.com/macros/s/AKfycbyWH4junbGFXwdDZ6Be2560Zb8V4-QgsPFXOUg63OWTBHG324Bazz6llLblvbzsovTD/exec" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-kdc_detective">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category etc">기타</span>
+        <article class="project-item" data-group="class" id="project-class_plusminus_market">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-gift"></i></span>
+            <span class="project-group">학급 운영</span>
           </div>
-          <h3> KDC 북 디텍티브 </h3>
-          <p> 한국십진분류를 게임을 통해 학습하는 앱 프로젝트 </p>
-          <a class="project-link" href="kdc_detective" target="_blank">프로젝트 결과물 보기</a>
+          <h3>학급 보상 상점</h3>
+          <p>학급 활동을 진행하며 상벌점을 부여하고 이에 따라 구매하는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://mj13489-pixel.github.io/knuedu25/" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-good_edu">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category etc">기타</span>
+        <!-- ===== 교사 업무 ===== -->
+        <article class="project-item" data-group="teacher" id="project-dojang">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-rubber-stamp"></i></span>
+            <span class="project-group">교사 업무</span>
           </div>
-          <h3> 좋은 수업 응급처치 </h3>
-          <p> 수업에 따라 오지 않는 학생들을 어떻게 행동하여 참여시킬 것인지 체험해보는 시뮬레이션 </p>
-          <a class="project-link" href="good_edu" target="_blank">프로젝트 결과물 보기</a>
+          <h3>디지털 이름 도장 생성 앱</h3>
+          <p>행정 서류 및 공문서 작성을 자주 처리하는 교사를 위한 도장 만들기</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="digital_dojang_generator" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
 
-        <article class="project-item" id="project-env_pet">
-          <div class="project-tags">
-            <span class="project-label">개별 프로젝트</span>
-            <span class="project-category etc">기타</span>
+        <article class="project-item" data-group="teacher" id="project-radar_chart">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-chart-radar"></i></span>
+            <span class="project-group">교사 업무</span>
           </div>
-          <h3> 페트병 구출 미션 챌린지 </h3>
-          <p> 환경 교과 연계 페트병 분리수거 체험 시뮬레이션 </p>
-          <a class="project-link" href="env_pet" target="_blank">프로젝트 결과물 보기</a>
+          <h3>디지털 리터러시 자기 평가 레이더 차트</h3>
+          <p>역량 지표 데이터를 다각형 차트로 시각화 하고 사전/사후결과를 비교 하는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="rader_chart" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
         </article>
+
+        <article class="project-item" data-group="teacher" id="project-good_edu">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-first-aid-kit"></i></span>
+            <span class="project-group">교사 업무</span>
+          </div>
+          <h3>좋은 수업 응급처치</h3>
+          <p>수업에 따라 오지 않는 학생들을 어떻게 행동하여 참여시킬 것인지 체험해보는 시뮬레이션</p>
+          <div class="project-tags"><span class="tag etc">기타</span></div>
+          <a class="project-link" href="good_edu" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
+        </article>
+
+        <!-- ===== 생활·자기관리 ===== -->
+        <article class="project-item" data-group="life" id="project-graduate_management">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-school"></i></span>
+            <span class="project-group">생활·자기관리</span>
+          </div>
+          <h3>졸업 이수 관리 시스템</h3>
+          <p>로그인 후 주전공·복수전공·교직 이수 현황을 한눈에 관리하는 앱</p>
+          <div class="project-tags"><span class="tag final">기말과제</span><span class="tag internet">인터넷자원론</span></div>
+          <!-- ▼ 새 버전 링크로 바꿔 주세요 -->
+          <a class="project-link" href="graduate_management" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
+        </article>
+
+        <article class="project-item" data-group="life" id="project-favorite_log">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-star"></i></span>
+            <span class="project-group">생활·자기관리</span>
+          </div>
+          <h3>최애 기록장</h3>
+          <p>영화·드라마·애니·웹툰·음악 등 좋아하는 콘텐츠를 기록하고 지인과 공유하는 앱</p>
+          <div class="project-tags"><span class="tag final">기말과제</span><span class="tag internet">인터넷자원론</span></div>
+          <!-- ▼ 최애 기록장 링크를 href="#" 자리에 넣어 주세요 -->
+          <a class="project-link" href="#" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
+        </article>
+
+        <article class="project-item" data-group="life" id="project-todo">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-checklist"></i></span>
+            <span class="project-group">생활·자기관리</span>
+          </div>
+          <h3>오늘의 할 일 관리</h3>
+          <p>하루의 할 일을 정리하고 관리할 수 있도록 만든 웹 앱 프로젝트입니다.</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="todo-app.html" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
+        </article>
+
+        <article class="project-item" data-group="life" id="project-emotion_quotes">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-cloud"></i></span>
+            <span class="project-group">생활·자기관리</span>
+          </div>
+          <h3>마음 챙김 명언 앱</h3>
+          <p>기분에 따라 맞춤형 명언을 제공하는 앱 프로젝트</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="emotion_quotes_app" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
+        </article>
+
+        <article class="project-item" data-group="life" id="project-picture_kcal">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-salad"></i></span>
+            <span class="project-group">생활·자기관리</span>
+          </div>
+          <h3>사진 한 장 칼로리</h3>
+          <p>음식 사진을 업로드하여 칼로리를 분석하는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://claude.ai/artifact/7KRiyJLhVaDzHGGGHEf82g" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
+        </article>
+
+        <article class="project-item" data-group="life" id="project-healthy">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-barbell"></i></span>
+            <span class="project-group">생활·자기관리</span>
+          </div>
+          <h3>운동기록관리</h3>
+          <p>운동 기록을 관리하는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://mj13489-pixel.github.io/vibe/workout-pwa/" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
+        </article>
+
+        <article class="project-item" data-group="life" id="project-receipt">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true"><i class="ti ti-receipt"></i></span>
+            <span class="project-group">생활·자기관리</span>
+          </div>
+          <h3>스마트 영수증 도우미</h3>
+          <p>영수증을 업로드하여 가계부를 관리하는 앱</p>
+          <div class="project-tags"><span class="tag internet">인터넷자원론</span></div>
+          <a class="project-link" href="https://script.google.com/macros/s/AKfycbzX1DHXqwipehzSAwS8uTXUZDk3Q2RDzyQ5ecQi20PEHjaxn-uADIYeZEaEowMLYWPu9A/exec" target="_blank" rel="noopener">프로젝트 결과물 보기</a>
+        </article>
+      </div>
+
+      <div class="empty-result" id="empty-result" hidden>
+        <i class="ti ti-mood-empty" aria-hidden="true"></i>
+        검색 결과가 없어요. 다른 단어로 찾아보세요.
+      </div>
+    </section>
+
+    <!-- SECTION 03-5: 방명록 -->
+    <section id="guestbook" class="content-section section-card">
+      <div class="section-heading">
+        <span class="section-number" aria-hidden="true">05</span>
+        <div>
+          <h2>방명록</h2>
+          <p class="section-subtitle">다녀가신 흔적을 남겨 주세요.</p>
+        </div>
+      </div>
+      <div class="guestbook-layout">
+        <form class="guestbook-form" id="guestbook-form" novalidate>
+          <div>
+            <label for="gb-name">이름</label>
+            <input type="text" id="gb-name" maxlength="20" placeholder="익명으로 남겨도 괜찮아요" autocomplete="nickname">
+          </div>
+          <div>
+            <label for="gb-text">남길 말</label>
+            <textarea id="gb-text" maxlength="200" placeholder="응원 한마디, 프로젝트 후기 무엇이든 좋아요"></textarea>
+            <span class="char-count" id="gb-count">0 / 200</span>
+          </div>
+          <!-- 스팸 방지용 숨김 칸 (사람에게는 보이지 않음) -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="gb-website">웹사이트</label>
+            <input type="text" id="gb-website" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="gb-submit" id="gb-submit"><i class="ti ti-send" aria-hidden="true"></i>남기기</button>
+          <p class="gb-message" id="gb-message" role="status"></p>
+        </form>
+        <div>
+          <p class="gb-status" id="gb-status">방명록을 불러오는 중이에요…</p>
+          <ul class="guestbook-list" id="guestbook-list"></ul>
+        </div>
       </div>
     </section>
   </main>
@@ -815,12 +1035,192 @@
             <a href="mailto:math3019@naver.com">math3019@naver.com</a>
           </p>
           <p style="margin-top: 6px;">블로그 <span aria-hidden="true">·</span>
-            <a href="https://blog.naver.com/25edu1219/224436273194" target="_blank">개인 블로그 방문하기 ↗</a>
+            <a href="https://blog.naver.com/25edu1219/224436273194" target="_blank" rel="noopener">개인 블로그 방문하기 ↗</a>
           </p>
         </section>
         <p class="copyright">© 2026 권민재. 개인 홈페이지</p>
       </div>
     </div>
   </footer>
+
+  <button type="button" id="to-top" aria-label="맨 위로 가기"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+
+  <script>
+    /* =========================================================
+       방명록 연결 주소
+       Code.gs를 웹 앱으로 배포한 뒤 나오는 주소(…/exec)를 아래 따옴표 안에 붙여 넣으세요.
+       비어 있으면 '미리보기 모드'로 동작합니다(새로고침하면 사라짐).
+       ========================================================= */
+    const GUESTBOOK_URL = '';
+
+    /* ---------- 프로젝트 검색 + 필터 ---------- */
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.project-item'));
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+      const search = document.getElementById('project-search');
+      const info = document.getElementById('result-info');
+      const empty = document.getElementById('empty-result');
+      const labels = { all: '전체', study: '수업·학습', class: '학급 운영', teacher: '교사 업무', life: '생활·자기관리' };
+      let current = 'all';
+
+      buttons.forEach(btn => {
+        const key = btn.dataset.filter;
+        const n = key === 'all' ? cards.length : cards.filter(c => c.dataset.group === key).length;
+        btn.querySelector('.count').textContent = n;
+        btn.addEventListener('click', () => {
+          current = key;
+          buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          apply();
+        });
+      });
+
+      function apply() {
+        const q = search.value.trim().toLowerCase().replace(/\s+/g, '');
+        let shown = 0;
+        cards.forEach(card => {
+          const inGroup = current === 'all' || card.dataset.group === current;
+          const text = card.textContent.toLowerCase().replace(/\s+/g, '');
+          const match = !q || text.includes(q);
+          card.hidden = !(inGroup && match);
+          if (!card.hidden) shown++;
+        });
+        empty.hidden = shown > 0;
+        info.textContent = q
+          ? `'${search.value.trim()}' 검색 결과 ${shown}개`
+          : `${labels[current]} 프로젝트 ${shown}개`;
+      }
+
+      search.addEventListener('input', apply);
+      apply();
+    })();
+
+    /* ---------- 맨 위로 가기 ---------- */
+    (function () {
+      const btn = document.getElementById('to-top');
+      const toggle = () => btn.classList.toggle('show', window.scrollY > 600);
+      window.addEventListener('scroll', toggle, { passive: true });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0 }));
+      toggle();
+    })();
+
+    /* ---------- 방명록 ---------- */
+    (function () {
+      const form = document.getElementById('guestbook-form');
+      const nameEl = document.getElementById('gb-name');
+      const textEl = document.getElementById('gb-text');
+      const hpEl = document.getElementById('gb-website');
+      const countEl = document.getElementById('gb-count');
+      const submitEl = document.getElementById('gb-submit');
+      const msgEl = document.getElementById('gb-message');
+      const listEl = document.getElementById('guestbook-list');
+      const statusEl = document.getElementById('gb-status');
+      let lastSent = 0;
+
+      const demoEntries = [
+        { name: '권민재', message: '방명록을 열었어요! 편하게 한마디 남겨 주세요 :)', date: '2026.12.13' }
+      ];
+
+      function render(entries) {
+        listEl.innerHTML = '';
+        if (!entries.length) {
+          statusEl.textContent = '아직 남겨진 글이 없어요. 첫 글을 남겨 주세요!';
+          return;
+        }
+        statusEl.textContent = `방명록 ${entries.length}개`;
+        entries.forEach(e => {
+          const li = document.createElement('li');
+          li.className = 'gb-entry';
+          const head = document.createElement('div');
+          head.className = 'gb-entry-head';
+          const name = document.createElement('span');
+          name.className = 'gb-name';
+          name.textContent = e.name || '익명';
+          const date = document.createElement('span');
+          date.className = 'gb-date';
+          date.textContent = e.date || '';
+          const text = document.createElement('p');
+          text.className = 'gb-text';
+          text.textContent = e.message;
+          head.append(name, date);
+          li.append(head, text);
+          listEl.appendChild(li);
+        });
+      }
+
+      function today() {
+        const d = new Date();
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function setMsg(text, type) {
+        msgEl.textContent = text;
+        msgEl.className = 'gb-message' + (type ? ' ' + type : '');
+      }
+
+      async function load() {
+        if (!GUESTBOOK_URL) {
+          render(demoEntries);
+          statusEl.textContent += ' · 미리보기 모드';
+          return;
+        }
+        try {
+          const res = await fetch(GUESTBOOK_URL);
+          const data = await res.json();
+          render(data.entries || []);
+        } catch (err) {
+          statusEl.textContent = '방명록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+        }
+      }
+
+      textEl.addEventListener('input', () => {
+        countEl.textContent = `${textEl.value.length} / 200`;
+        if (msgEl.classList.contains('error')) setMsg('');
+      });
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = nameEl.value.trim() || '익명';
+        const message = textEl.value.trim();
+
+        if (hpEl.value) return;
+        if (!message) { setMsg('남길 말을 적어 주세요.', 'error'); textEl.focus(); return; }
+        if (Date.now() - lastSent < 30000) { setMsg('잠시 후에 다시 남겨 주세요. (30초)', 'error'); return; }
+
+        if (!GUESTBOOK_URL) {
+          demoEntries.unshift({ name, message, date: today() });
+          render(demoEntries);
+          statusEl.textContent += ' · 미리보기 모드';
+          form.reset();
+          countEl.textContent = '0 / 200';
+          lastSent = Date.now();
+          setMsg('미리보기 모드라 새로고침하면 사라져요.', 'ok');
+          return;
+        }
+
+        submitEl.disabled = true;
+        setMsg('남기는 중이에요…');
+        try {
+          const res = await fetch(GUESTBOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name, message, website: hpEl.value })
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'fail');
+          form.reset();
+          countEl.textContent = '0 / 200';
+          lastSent = Date.now();
+          setMsg('방명록이 남겨졌어요. 고마워요!', 'ok');
+          load();
+        } catch (err) {
+          setMsg('남기지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+        } finally {
+          submitEl.disabled = false;
+        }
+      });
+
+      load();
+    })();
+  </script>
 </body>
 </html>
